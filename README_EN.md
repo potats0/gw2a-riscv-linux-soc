@@ -25,8 +25,8 @@ A complete, real-hardware-verified **RISC-V Linux 6.6 SoC with Sv32 MMU** built 
 
 | Benchmark | Measured Result |
 |---|---|
-| **Power-on to `Run /init`** | **5.24 s** (22× faster than initial 116.24 s bring-up) |
-| **Power-on to persistent `ext4` rootfs shell** | **7.49 s** (18× faster than initial ~135 s bring-up) |
+| **Power-on to `Run /init`** | **5.24 s** |
+| **Power-on to persistent `ext4` rootfs shell** | **7.49 s** |
 | **USB Virtual NIC `ping 192.168.7.2`** | **4.18 ms** average RTT, **0% packet loss** |
 | **SSH / SCP over single Type-C cable** | `Dropbear 2024.86` (Ed25519) on `USB2`, instant login & file transfer |
 | **DDR3 + L1 Cache Stress Test** | >100 MiB continuous random MD5 verification, **0 bit flips**, 0 kernel warnings |
