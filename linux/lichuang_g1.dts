@@ -1,0 +1,99 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "lichuang,g1-vexriscv", "riscv";
+	model = "Lichuang LogicPi FPGA-G1 (GW2A-LV18 VexRiscv Linux SoC)";
+
+	chosen {
+		bootargs = "console=ttyS0,115200n8 earlycon=sbi root=/dev/ram0 rw init=/init";
+		stdout-path = "serial0:115200n8";
+	};
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <1000000>; /* CLINT 60 MHz / 60 = 1 MHz */
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "spinalhdl,vexriscv", "riscv";
+			reg = <0>;
+			riscv,isa = "rv32ima";
+			mmu-type = "riscv,sv32";
+			clock-frequency = <60000000>;
+			d-cache-size = <8192>;
+			d-cache-block-size = <64>;
+			i-cache-size = <8192>;
+			i-cache-block-size = <64>;
+			status = "okay";
+
+			cpu0_intc: interrupt-controller {
+				#interrupt-cells = <1>;
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+			};
+		};
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x40000000 0x10000000>; /* 256 MiB DDR3 (MT41J128M16JT-125-K) */
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		ranges;
+
+		clint0: clint@f0000000 {
+			compatible = "sifive,clint0", "riscv,clint0";
+			reg = <0xf0000000 0x10000>;
+			interrupts-extended = <&cpu0_intc 3>, <&cpu0_intc 7>;
+		};
+
+		plic0: interrupt-controller@f0c00000 {
+			#interrupt-cells = <1>;
+			compatible = "sifive,plic-1.0.0", "riscv,plic0";
+			reg = <0xf0c00000 0x400000>;
+			interrupt-controller;
+			riscv,ndev = <7>;
+			/* Context 0 = M-mode (IRQ 11), Context 1 = S-mode (IRQ 9) */
+			interrupts-extended = <&cpu0_intc 11>, <&cpu0_intc 9>;
+		};
+
+		uart0: serial@f1000000 {
+			compatible = "ns16550a";
+			reg = <0xf1000000 0x100>;
+			reg-shift = <2>;
+			reg-io-width = <1>;
+			clock-frequency = <60000000>;
+			current-speed = <115200>;
+			interrupt-parent = <&plic0>;
+			interrupts = <1>;
+			status = "okay";
+		};
+
+		gd32_sdbridge: block@f1020000 {
+			compatible = "lichuang,g1-sdbridge";
+			reg = <0xf1020000 0x2000>;
+			interrupt-parent = <&plic0>;
+			interrupts = <3>;
+			status = "okay";
+		};
+
+		usb_nic: ethernet@f1040000 {
+			compatible = "lichuang,g1-usbnet";
+			reg = <0xf1040000 0x2000>;
+			interrupt-parent = <&plic0>;
+			interrupts = <5>;
+			status = "okay";
+		};
+	};
+};

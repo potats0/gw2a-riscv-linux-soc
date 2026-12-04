@@ -1,0 +1,34 @@
+# Gowin EDA generated implementation & user files
+impl/
+*.gprj.user
+gowin_ip/*/temp/
+gowin_ip/*/*.vo
+
+# Verilator simulation artifacts
+sim/obj_dir/
+sim/obj_dir_usb/
+*.vcd
+*.fst
+
+# Linux / OpenSBI / BusyBox / Dropbear build & output artifacts
+linux/build/
+linux/out/
+
+# Compiled firmware binaries (keep firmware/bootrom/bootrom.hex for direct FPGA synth)
+firmware/bootrom/*.elf
+firmware/bootrom/*.bin
+firmware/bootrom/*.dis
+firmware/bootrom/*.o
+firmware/gd32_sd_bridge/*.elf
+firmware/gd32_sd_bridge/*.bin
+firmware/gd32_sd_bridge/*.hex
+firmware/gd32_sd_bridge/*.o
+
+# Temporary & editor files
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/

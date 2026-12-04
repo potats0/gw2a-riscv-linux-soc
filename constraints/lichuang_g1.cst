@@ -1,0 +1,170 @@
+// =============================================================================
+// Physical Pin Constraints for 立创·逻辑派 FPGA-G1 (GW2A-LV18PG256C8/I7)
+// Verified 1-to-1 against ProDoc_原理图_2026-12-03.epro2 (0 collisions)
+// =============================================================================
+
+// --- 50 MHz Main Oscillator (X3) ---
+IO_LOC  "osc_50m" T7;
+IO_PORT "osc_50m" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// --- UART0 (U20 8-pin JTAG/UART Header) ---
+IO_LOC  "uart_tx" F12;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "uart_rx" F13;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// --- W25Q64JVSSIQ 8 MiB SPI NOR Flash (enable MSPI as GPIO in project options) ---
+IO_LOC  "flash_cs_n" M9;
+IO_PORT "flash_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "flash_sck"  L10;
+IO_PORT "flash_sck"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "flash_mosi" R10;
+IO_PORT "flash_mosi" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "flash_miso" P10;
+IO_PORT "flash_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// --- GD32F303CBT6 ARM-SD Bridge (SPI0 + READY/IRQ) ---
+IO_LOC  "gd32_spi_cs_n" E15;
+IO_PORT "gd32_spi_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "gd32_spi_sck"  L12;
+IO_PORT "gd32_spi_sck"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "gd32_spi_miso" L13;
+IO_PORT "gd32_spi_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "gd32_spi_mosi" L16;
+IO_PORT "gd32_spi_mosi" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "gd32_ready"    J12;
+IO_PORT "gd32_ready"    IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC  "gd32_irq"      J11;
+IO_PORT "gd32_irq"      IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+
+// --- Board Keys (SW2 = D11, SW3 = F10, active-low) ---
+IO_LOC  "key_n[0]" D11;
+IO_PORT "key_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "key_n[1]" F10;
+IO_PORT "key_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// --- Board LEDs (8x LED on Bank 0/1) ---
+IO_LOC  "led_n[0]" G11;
+IO_PORT "led_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[1]" G12;
+IO_PORT "led_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[2]" G13;
+IO_PORT "led_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[3]" H16;
+IO_PORT "led_n[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[4]" H12;
+IO_PORT "led_n[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[5]" H13;
+IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[6]" H14;
+IO_PORT "led_n[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "led_n[7]" L14;
+IO_PORT "led_n[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// =============================================================================
+// DDR3 SDRAM (MT41J128M16JT-125-K, 256 MiB, 16-bit, Bank 4/5 & Bank 7 @ 1.5V)
+// =============================================================================
+IO_LOC  "O_ddr_clk"     J1,J3;
+IO_PORT "O_ddr_clk"     IO_TYPE=SSTL15D DRIVE=8;
+
+IO_LOC  "IO_ddr_dqs[0]" G2,G3;
+IO_PORT "IO_ddr_dqs[0]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dqs[1]" J5,K6;
+IO_PORT "IO_ddr_dqs[1]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "O_ddr_addr[0]"  F7;
+IO_PORT "O_ddr_addr[0]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[1]"  A4;
+IO_PORT "O_ddr_addr[1]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[2]"  D6;
+IO_PORT "O_ddr_addr[2]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[3]"  F8;
+IO_PORT "O_ddr_addr[3]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[4]"  C4;
+IO_PORT "O_ddr_addr[4]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[5]"  E6;
+IO_PORT "O_ddr_addr[5]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[6]"  B1;
+IO_PORT "O_ddr_addr[6]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[7]"  D8;
+IO_PORT "O_ddr_addr[7]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[8]"  A5;
+IO_PORT "O_ddr_addr[8]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[9]"  F9;
+IO_PORT "O_ddr_addr[9]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[10]" K3;
+IO_PORT "O_ddr_addr[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[11]" B7;
+IO_PORT "O_ddr_addr[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[12]" A3;
+IO_PORT "O_ddr_addr[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_addr[13]" C8;
+IO_PORT "O_ddr_addr[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "O_ddr_ba[0]" H4;
+IO_PORT "O_ddr_ba[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_ba[1]" D3;
+IO_PORT "O_ddr_ba[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_ba[2]" H5;
+IO_PORT "O_ddr_ba[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "O_ddr_cs_n"    P5;
+IO_PORT "O_ddr_cs_n"    IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_ras_n"   R4;
+IO_PORT "O_ddr_ras_n"   IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_cas_n"   R6;
+IO_PORT "O_ddr_cas_n"   IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_we_n"    L2;
+IO_PORT "O_ddr_we_n"    IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_cke"     J2;
+IO_PORT "O_ddr_cke"     IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_odt"     R3;
+IO_PORT "O_ddr_odt"     IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_reset_n" B9;
+IO_PORT "O_ddr_reset_n" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "O_ddr_dqm[0]" G1;
+IO_PORT "O_ddr_dqm[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "O_ddr_dqm[1]" K5;
+IO_PORT "O_ddr_dqm[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "IO_ddr_dq[0]"  G5;
+IO_PORT "IO_ddr_dq[0]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[1]"  F5;
+IO_PORT "IO_ddr_dq[1]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[2]"  F4;
+IO_PORT "IO_ddr_dq[2]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[3]"  F3;
+IO_PORT "IO_ddr_dq[3]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[4]"  E2;
+IO_PORT "IO_ddr_dq[4]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[5]"  C1;
+IO_PORT "IO_ddr_dq[5]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[6]"  E1;
+IO_PORT "IO_ddr_dq[6]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[7]"  B3;
+IO_PORT "IO_ddr_dq[7]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[8]"  M3;
+IO_PORT "IO_ddr_dq[8]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[9]"  K4;
+IO_PORT "IO_ddr_dq[9]"  IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[10]" N2;
+IO_PORT "IO_ddr_dq[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[11]" L1;
+IO_PORT "IO_ddr_dq[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[12]" P4;
+IO_PORT "IO_ddr_dq[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[13]" H3;
+IO_PORT "IO_ddr_dq[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[14]" R1;
+IO_PORT "IO_ddr_dq[14]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "IO_ddr_dq[15]" M2;
+IO_PORT "IO_ddr_dq[15]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8;
+
+// Board Type-C USB2 (USB 1.1 Full-Speed CDC-ECM Virtual NIC)
+IO_LOC  "usb_dp"      M14;
+IO_PORT "usb_dp"      IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "usb_dm"      M15;
+IO_PORT "usb_dm"      IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "usb_dp_pull" L15;
+IO_PORT "usb_dp_pull" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
